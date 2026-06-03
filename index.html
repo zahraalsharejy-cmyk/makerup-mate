@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Makeup Mate</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #0e0e0e;
+      color: #f0f0f0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      background: #111;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    nav .logo {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #e8a0bf;
+    }
+
+    nav .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    nav .nav-links li { cursor: pointer; }
+    nav .nav-links li:hover { color: #fff; }
+
+    .shop-btn {
+      background: #e8a0bf;
+      color: #111;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .shop-btn:hover { background: #d4759f; }
+
+    .hero { padding: 40px 24px 20px; }
+
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #e8a0bf;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .hero-title span { color: #e8a0bf; }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: #e8a0bf;
+      font-style: italic;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: #aaa;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .product-img-wrapper {
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #1a1218;
+    }
+
+    .product-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .thumb-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .thumb {
+      width: 72px;
+      height: 72px;
+      background: #1a1a1a;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb.active { border-color: #e8a0bf; }
+    .thumb:hover { border-color: #555; }
+
+    .why-box {
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      border-left: 3px solid #e8a0bf;
+    }
+
+    .why-box h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #e8a0bf;
+    }
+
+    .why-box p {
+      font-size: 13px;
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .price {
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .badge {
+      background: #1e1e1e;
+      border: 1px solid #333;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    .color-label {
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .color-options {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border 0.2s;
+    }
+
+    .color-dot.selected { border-color: #fff; }
+    .color-dot.rose { background: #e8a0bf; }
+    .color-dot.black { background: #2a2a2a; border: 2px solid #555; }
+    .color-dot.lilac { background: #c9a0e8; }
+
+    .selected-label {
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 20px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn-add {
+      flex: 1;
+      background: #e8a0bf;
+      color: #111;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-add:hover { background: #d4759f; }
+
+    .btn-buy {
+      flex: 1;
+      background: transparent;
+      color: #fff;
+      border: 2px solid #333;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: border 0.2s;
+    }
+
+    .btn-buy:hover { border-color: #e8a0bf; }
+
+    .perks {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
+    .perks span { color: #e8a0bf; }
+
+    hr {
+      border: none;
+      border-top: 1px solid #1e1e1e;
+      margin: 30px 0;
+    }
+
+    section { padding: 0 24px; }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .mirror-showcase {
+      background: linear-gradient(135deg, #1a0a1e 0%, #1e1020 100%);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      border: 1px solid #2a1a2e;
+    }
+
+    .mirror-showcase p.tag {
+      font-size: 11px;
+      color: #e8a0bf;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .mirror-showcase p.desc {
+      font-size: 13px;
+      color: #aaa;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .mirror-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .mirror-btn {
+      flex: 1;
+      background: #0e0e0e;
+      border: 1px solid #2a1a2e;
+      border-radius: 8px;
+      padding: 12px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s, border 0.2s;
+    }
+
+    .mirror-btn:hover {
+      background: #1a0f1e;
+      border-color: #e8a0bf;
+    }
+
+    .mirror-btn .mb-icon { font-size: 20px; margin-bottom: 6px; }
+    .mirror-btn .mb-label { font-size: 10px; color: #aaa; letter-spacing: 1px; text-transform: uppercase; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid #222;
+    }
+
+    .feature-card h5 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e8a0bf;
+    }
+
+    .feature-card p {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    .reviews-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .review-card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid #222;
+    }
+
+    .stars { color: #e8a0bf; font-size: 14px; margin-bottom: 8px; }
+
+    .review-card p {
+      font-size: 13px;
+      color: #ccc;
+      font-style: italic;
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    .review-card span { font-size: 12px; color: #666; }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .faq-card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid #222;
+    }
+
+    .faq-card h5 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .faq-card p {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    .bottom-badges {
+      display: flex;
+      gap: 10px;
+      padding: 20px 24px;
+      background: #111;
+      border-top: 1px solid #1e1e1e;
+    }
+
+    .badge-item {
+      flex: 1;
+      background: #1a1a1a;
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .badge-item .b-icon { font-size: 20px; margin-bottom: 6px; }
+    .badge-item .b-title { font-size: 10px; font-weight: 700; color: #e8a0bf; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+    .badge-item .b-desc { font-size: 10px; color: #666; line-height: 1.4; }
+
+    footer {
+      padding: 24px;
+      font-size: 12px;
+      color: #444;
+      line-height: 1.8;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    footer .footer-logo {
+      font-size: 16px;
+      font-weight: 800;
+      color: #e8a0bf;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">♥ MAKEUP MATE</div>
+    <ul class="nav-links">
+      <li>Product</li>
+      <li>Benefits</li>
+      <li>Reviews</li>
+      <li>FAQ</li>
+    </ul>
+    <button class="shop-btn">SHOP NOW</button>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">✨ Smart Makeup Bag</div>
+    <h1 class="hero-title">Makeup <span>Mate</span> ✦</h1>
+    <p class="hero-subtitle">Beauty. Organized. Personalized.</p>
+    <p class="hero-desc">
+      The ultimate smart makeup bag with a high-definition LED mirror, touch control, and AI-powered organization to simplify your beauty routine.
+    </p>
+
+    <!-- PRODUCT IMAGE — paste your Imgur link in both src spots below -->
+    <div class="product-img-wrapper">
+      <img src="YOUR_IMAGE_URL_HERE" alt="Makeup Mate Smart Bag"
+        onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'width:100%;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(135deg,#1a0a1e,#2a1035);\'><div style=\'font-size:80px;\'>👜</div><div style=\'background:rgba(232,160,191,0.15);border:1px solid rgba(232,160,191,0.4);border-radius:10px;padding:8px 20px;font-size:11px;color:#e8a0bf;letter-spacing:2px;\'>SMART MIRROR</div></div>'" />
+    </div>
+
+    <!-- THUMBNAILS -->
+    <div class="thumb-row">
+      <div class="thumb active">
+        <img src="YOUR_IMAGE_URL_HERE" alt="View 1"
+          onerror="this.style.display='none'; this.parentElement.innerHTML='👜'" />
+      </div>
+      <div class="thumb">🪞</div>
+      <div class="thumb">📱</div>
+      <div class="thumb">💄</div>
+    </div>
+
+    <!-- WHY BOX -->
+    <div class="why-box">
+      <h4>Why Makeup Mate?</h4>
+      <p>Digging through your bag to find the right shade is over. Makeup Mate puts your entire collection on a smart mirror display — know every product, shade, expiry date, and saved look instantly.</p>
+    </div>
+
+    <!-- PRICE -->
+    <div class="price-row">
+      <span class="price">$120.00</span>
+      <span class="badge">3 COLORS AVAILABLE</span>
+    </div>
+
+    <div class="color-label">Choose Color</div>
+    <div class="color-options">
+      <div class="color-dot rose selected" onclick="selectColor(this,'Rose Pink')"></div>
+      <div class="color-dot black" onclick="selectColor(this,'Midnight Black')"></div>
+      <div class="color-dot lilac" onclick="selectColor(this,'Soft Lilac')"></div>
+    </div>
+    <div class="selected-label" id="color-selected">Selected: Rose Pink</div>
+
+    <!-- CTA -->
+    <div class="cta-row">
+      <button class="btn-add">ADD TO CART</button>
+      <button class="btn-buy">BUY IT NOW</button>
+    </div>
+
+    <div class="perks">
+      • <span>Free shipping</span> on orders over $75<br/>
+      • 30-day no-questions-asked return policy<br/>
+      • <span>Bluetooth sync</span> with iOS & Android<br/>
+      • Vegan leather exterior
+    </div>
+  </div>
+
+  <hr/>
+
+  <!-- MIRROR CONTROLS -->
+  <section>
+    <h2 class="section-title">Three Touches.<br/>Total Control.</h2>
+    <p class="section-sub">The built-in smart mirror has three dedicated touch buttons — each unlocking a different layer of your beauty routine.</p>
+
+    <div class="mirror-showcase">
+      <p class="tag">Mirror Touch Controls</p>
+      <p class="desc">Tap any button on the mirror's edge to instantly switch modes — lighting, product catalog, or your saved looks.</p>
+      <div class="mirror-buttons">
+        <div class="mirror-btn">
+          <div class="mb-icon">💡</div>
+          <div class="mb-label">Lighting</div>
+        </div>
+        <div class="mirror-btn">
+          <div class="mb-icon">💄</div>
+          <div class="mb-label">Categories</div>
+        </div>
+        <div class="mirror-btn">
+          <div class="mb-icon">✨</div>
+          <div class="mb-label">Looks</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h5>💡 3 Lighting Modes</h5>
+        <p>Tap to switch between White, Yellow & Silver light for the perfect glow in any setting.</p>
+      </div>
+      <div class="feature-card">
+        <h5>💄 All Categories</h5>
+        <p>Browse Foundation, Concealer, Blush, Bronzer, Eyeshadow & more — with shade & expiry date.</p>
+      </div>
+      <div class="feature-card">
+        <h5>✨ Saved Looks</h5>
+        <p>Access Clean Girl, Wedding Glam, Date Night & all your saved looks right on the mirror.</p>
+      </div>
+      <div class="feature-card">
+        <h5>📱 Bluetooth Sync</h5>
+        <p>Connect to your phone to add products, upload look photos & keep everything in sync.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr/>
+
+  <!-- BUILT FOR YOU -->
+  <section>
+    <h2 class="section-title">Built for Every<br/>Beauty Lover</h2>
+    <p class="section-sub">Whether you're a minimalist or a full glam collector, Makeup Mate adapts to your routine and grows with your collection.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h5>📅 Expiry Tracking</h5>
+        <p>Every product shows its expiry date on the mirror so your skin always stays protected.</p>
+      </div>
+      <div class="feature-card">
+        <h5>🎨 Shade Display</h5>
+        <p>See shade names and descriptions for every concealer, foundation, and lip product you own.</p>
+      </div>
+      <div class="feature-card">
+        <h5>📸 Look Gallery</h5>
+        <p>Save unlimited looks with photos via the app and pull them up on the mirror anytime.</p>
+      </div>
+      <div class="feature-card">
+        <h5>🔋 Long Battery</h5>
+        <p>USB-C rechargeable. Fully charges in 2 hours and lasts up to 2 weeks of daily use.</p>
+      </div>
+      <div class="feature-card">
+        <h5>🤖 AI Organization</h5>
+        <p>Smartly tracks expiry dates, product details, and recommends what to restock.</p>
+      </div>
+      <div class="feature-card">
+        <h5>👜 Premium Design</h5>
+        <p>Vegan leather exterior with gold hardware. Secure, portable, and travel-ready.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr/>
+
+  <!-- REVIEWS -->
+  <section>
+    <h2 class="section-title">They're Obsessed.</h2>
+    <p class="section-sub">Real beauty lovers, real results. Here's what they're saying about Makeup Mate.</p>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"The lighting modes are everything. I do my makeup in yellow light now and it matches perfectly when I go outside. Total game changer."</p>
+        <span>– Aisha, makeup artist</span>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"I added all my concealers with shades and expiry dates. I never grab the wrong shade anymore. The Bluetooth sync is so smooth and easy."</p>
+        <span>– Priya, beauty enthusiast</span>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <p>"The saved looks feature is incredible. I have my 'Clean Girl' and 'Date Night' looks saved and I just follow along on the mirror. Love it."</p>
+        <span>– Zoe, content creator</span>
+      </div>
+    </div>
+  </section>
+
+  <hr/>
+
+  <!-- FAQ -->
+  <section>
+    <h2 class="section-title">FAQ</h2>
+
+    <div class="faq-grid">
+      <div class="faq-card">
+        <h5>How does the product catalog work?</h5>
+        <p>Add products through the companion app via Bluetooth. Tap the categories button on the mirror to browse.</p>
+      </div>
+      <div class="faq-card">
+        <h5>Can I save my makeup looks?</h5>
+        <p>Yes — upload photos and create step-by-step look guides in the app, then access them on the mirror.</p>
+      </div>
+      <div class="faq-card">
+        <h5>What are the lighting modes?</h5>
+        <p>Three modes: White (daylight), Yellow (warm/indoor), and Silver (cool/studio). One tap to switch.</p>
+      </div>
+      <div class="faq-card">
+        <h5>What phones does it support?</h5>
+        <p>Compatible with iPhone (iOS 14+) and Android (8.0+) via Bluetooth 5.0.</p>
+      </div>
+      <div class="faq-card">
+        <h5>How do I charge it?</h5>
+        <p>USB-C port on the side. Fully charges in ~2 hours and lasts up to 2 weeks of daily use.</p>
+      </div>
+      <div class="faq-card">
+        <h5>How do I care for the bag?</h5>
+        <p>Wipe down with a soft cloth. Do not submerge in water or use harsh cleaning sprays on the mirror.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr/>
+
+  <!-- BOTTOM BADGES -->
+  <div class="bottom-badges">
+    <div class="badge-item">
+      <div class="b-icon">🪞</div>
+      <div class="b-title">Smart Mirror</div>
+      <div class="b-desc">HD display with touch control</div>
+    </div>
+    <div class="badge-item">
+      <div class="b-icon">🤖</div>
+      <div class="b-title">AI Powered</div>
+      <div class="b-desc">Tracks expiry & product details</div>
+    </div>
+    <div class="badge-item">
+      <div class="b-icon">👜</div>
+      <div class="b-title">Premium</div>
+      <div class="b-desc">Vegan leather, durable design</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">♥ MAKEUP MATE</div>
+    <p>Makeup Mate © 2026. All rights reserved.</p>
+    <p style="margin-top:6px; color:#333;">This is a demo landing page. Connect your real checkout or store to start selling.</p>
+  </footer>
+
+  <script>
+    function selectColor(el, name) {
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('color-selected').textContent = 'Selected: ' + name;
+    }
+  </script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
